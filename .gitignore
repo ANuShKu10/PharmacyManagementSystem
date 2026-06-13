@@ -1,0 +1,17 @@
+# Visual Studio
+.vs/
+.vscode/
+
+# Build output
+bin/
+obj/
+
+# Backup folders
+bin_backup/
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
