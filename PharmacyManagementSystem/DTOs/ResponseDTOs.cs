@@ -43,8 +43,6 @@ namespace PharmacyManagementSystem.DTOs
         public string Status { get; set; } = string.Empty;
         public decimal TotalAmount { get; set; }
         public int? VerifiedBy { get; set; }
-        public string? RazorpayOrderId { get; set; }
-        public string? RazorpayPaymentId { get; set; }
         public List<OrderItemDto> Items { get; set; } = new List<OrderItemDto>();
     }
 

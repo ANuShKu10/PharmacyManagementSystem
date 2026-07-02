@@ -41,7 +41,6 @@ builder.Services.AddScoped<IDrugService, DrugService>();
 builder.Services.AddScoped<ISupplierService, SupplierService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<ISalesService, SalesService>();
-builder.Services.AddScoped<IPaymentService, PaymentService>();
 
 // 4. Controllers
 builder.Services.AddControllers();

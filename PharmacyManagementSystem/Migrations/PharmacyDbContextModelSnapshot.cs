@@ -54,7 +54,7 @@ namespace PharmacyManagementSystem.Migrations
 
                     b.HasIndex("SupplierId");
 
-                    b.ToTable("Drugs");
+                    b.ToTable("Drugs", (string)null);
                 });
 
             modelBuilder.Entity("PharmacyManagementSystem.Models.Order", b =>
@@ -74,12 +74,6 @@ namespace PharmacyManagementSystem.Migrations
                     b.Property<DateTime?>("PickedUpDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<string>("RazorpayOrderId")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("RazorpayPaymentId")
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int>("Status")
                         .HasColumnType("int");
 
@@ -95,7 +89,7 @@ namespace PharmacyManagementSystem.Migrations
 
                     b.HasIndex("Status");
 
-                    b.ToTable("Orders");
+                    b.ToTable("Orders", (string)null);
                 });
 
             modelBuilder.Entity("PharmacyManagementSystem.Models.OrderItem", b =>
@@ -127,7 +121,7 @@ namespace PharmacyManagementSystem.Migrations
 
                     b.HasIndex("OrderId");
 
-                    b.ToTable("OrderItems");
+                    b.ToTable("OrderItems", (string)null);
                 });
 
             modelBuilder.Entity("PharmacyManagementSystem.Models.Supplier", b =>
@@ -160,7 +154,7 @@ namespace PharmacyManagementSystem.Migrations
 
                     b.HasKey("SupplierId");
 
-                    b.ToTable("Suppliers");
+                    b.ToTable("Suppliers", (string)null);
                 });
 
             modelBuilder.Entity("PharmacyManagementSystem.Models.User", b =>
@@ -195,7 +189,7 @@ namespace PharmacyManagementSystem.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
 
                     b.HasData(
                         new
@@ -204,7 +198,7 @@ namespace PharmacyManagementSystem.Migrations
                             Contact = "0000000000",
                             Email = "admin@pharmacy.com",
                             Name = "System Admin",
-                            PasswordHash = "$2a$11$6nQ4Gkbp9tpmbp5YnqMTZujlluRTza9srtwQCiGI.Vk4giMS.xQlu",
+                            PasswordHash = "$2a$11$JhnFxCgnYQbCAjbGkIbvVuzfvKGqZ9Cb0BPrFmCDz4U5YrmT.jDRO",
                             Role = 0
                         });
                 });

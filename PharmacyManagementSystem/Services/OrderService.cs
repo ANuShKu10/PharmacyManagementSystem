@@ -18,16 +18,14 @@ namespace PharmacyManagementSystem.Services
         private readonly IDrugRepository _drugRepository;
         private readonly IEmailService _emailService;
         private readonly IUserRepository _userRepository;
-        private readonly IPaymentService _paymentService;
 
         // Constructor Injection: We ask the system for the tools we need to do our job.
-        public OrderService(IOrderRepository orderRepository, IDrugRepository drugRepository, IEmailService emailService, IUserRepository userRepository, IPaymentService paymentService)
+        public OrderService(IOrderRepository orderRepository, IDrugRepository drugRepository, IEmailService emailService, IUserRepository userRepository)
         {
             _orderRepository = orderRepository;
             _drugRepository = drugRepository;
             _emailService = emailService;
             _userRepository = userRepository;
-            _paymentService = paymentService;
         }
 
         public async Task<List<OrderDto>> GetAllOrders()
@@ -111,11 +109,6 @@ namespace PharmacyManagementSystem.Services
 
             var createdOrder = await _orderRepository.Add(order);
 
-            // Generate Razorpay Order
-            string rzpOrderId = await _paymentService.CreateOrderAsync(totalAmount, createdOrder.OrderId.ToString());
-            createdOrder.RazorpayOrderId = rzpOrderId;
-            await _orderRepository.Update(createdOrder);
-
             // reload order to include references correctly (e.g. DrugNames)
             var fullOrder = await _orderRepository.GetById(createdOrder.OrderId);
             
@@ -154,8 +147,6 @@ namespace PharmacyManagementSystem.Services
                 Status = order.Status.ToString(),
                 TotalAmount = order.TotalAmount,
                 VerifiedBy = order.VerifiedBy,
-                RazorpayOrderId = order.RazorpayOrderId,
-                RazorpayPaymentId = order.RazorpayPaymentId,
                 Items = order.OrderItems.Select(oi => new OrderItemDto
                 {
                     OrderItemId = oi.OrderItemId,

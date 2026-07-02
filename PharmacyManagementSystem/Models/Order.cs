@@ -18,9 +18,6 @@ namespace PharmacyManagementSystem.Models
         public int? VerifiedBy { get; set; }
         public DateTime? PickedUpDate { get; set; }
 
-        public string? RazorpayOrderId { get; set; }
-        public string? RazorpayPaymentId { get; set; }
-
         // Navigation Property
         public ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
     }
